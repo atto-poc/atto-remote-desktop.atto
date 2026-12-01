@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Session consent gate, synthetic frame source, encoder adapter, input queue. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use loopback synthetic desktop first; require explicit authorization and visible active session; bounded frame buffers, input sequence checks and immediate revocation; no background or unattended control.
+
+### Executable acceptance workload
+Render synthetic moving scene, connect authorized viewer, simulate slow transport and revoke session; verify no input after revocation.
+
+### Formal obligations
+Authorization before interaction, bounded queue, revocation terminal state. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Frame delay, bandwidth, CPU and dropped frames. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
